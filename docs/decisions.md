@@ -229,3 +229,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5303.
 - Why: a quick send otherwise named the user as Sender although their setting says to hide them. The composer shows the "Sent by" row, so a failed read still sends what the user saw.
 - Scope: `team_mailbox_sender_extension.dart`, `composer_controller.dart`, `setup_email_request_read_receipt_flag_extension.dart`.
+
+## 2026-12-11, [UX] The retry toast names the cause of the failure
+
+- Decision: the retry toast names the cause: "No internet connection" for `NoNetworkError`, "Connection error" for `ConnectionError`, the server message for a method-level error, "Unknown error" otherwise.
+- Decided by: Dat Vu, in linagora/tmail-flutter#5305.
+- Why: every retry toast said "Unknown error", even offline, so an offline start gave no hint that the network was the problem.
+- Scope: `BaseController.showRetryToast`.
