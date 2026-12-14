@@ -172,3 +172,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5266.
 - Why: every opened email and every composer requested `Identity/get` again, and the dashboard kept its own copy of the list. One cache per account removes the repeated requests and keeps this state out of `MailboxDashBoardController`.
 - Scope: `account_identities_notifier.dart`, `riverpod_account_identities_source.dart`, `mailbox_dashboard_controller.dart`, `single_email_controller.dart`, `setup_list_identities_extension.dart`, `identities_controller.dart`, `identity_creator_controller.dart`.
+
+## 2026-12-14, [Tech] A push refresh turns Load more back on only when rows may lie past it
+
+- Decision: replaces "any change in a push refresh turns Load more back on". A folder whose end a read confirmed keeps Load more off after a push refresh that came back shorter than its limit, or that filled its limit while no listed row was pushed out by a new one and every changed email of the list (folder, label and quick filter applied) is in the refresh. Load more turns back on when the session get limit kept the refresh below the listed count and the refresh filled that limit. A folder whose load-more stopped without proof (failed read, reload placeholder) turns it back on at any refresh, as before.
+- Decided by: Dat Vu, in linagora/tmail-flutter#5316.
+- Why: every push refresh with a change showed Load more again under a folder already listed to its end, as under the first email of an empty Inbox, and a short folder then sent an empty page request.
+- Scope: `thread_controller.dart`, `refresh_load_more_policy.dart`, `folder_load_more.dart`.
