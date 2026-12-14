@@ -5311,7 +5311,7 @@ class AppLocalizations {
 
   String get aiScribeSettingExplanation {
     return Intl.message(
-      'Use AI to help write and improve your emails',
+      'Use AI to help write and improve your emails. When you use it, the text you ask it to work on is sent to the AI service of your organisation.',
       name: 'aiScribeSettingExplanation',
     );
   }
@@ -6097,7 +6097,7 @@ class AppLocalizations {
 
   String get aiLabelCategorizationSettingExplanation {
     return Intl.message(
-      'Apply my labels on incoming emails using their description',
+      'Each incoming email, with its content, is sent to the AI service of your organisation to apply your labels using their description. Turn off to stop.',
       name: 'aiLabelCategorizationSettingExplanation',
     );
   }
@@ -6608,6 +6608,27 @@ class AppLocalizations {
       "Couldn't remove $delegate",
       name: 'couldNotRemoveDelegate',
       args: [delegate],
+    );
+  }
+
+  String get aiPrivacyNotice {
+    return Intl.message(
+      'How your data is processed',
+      name: 'aiPrivacyNotice',
+    );
+  }
+
+  String get opensInNewTab {
+    return Intl.message(
+      'opens in a new tab',
+      name: 'opensInNewTab',
+    );
+  }
+
+  String get opensInBrowser {
+    return Intl.message(
+      'opens in your browser',
+      name: 'opensInBrowser',
     );
   }
 }
