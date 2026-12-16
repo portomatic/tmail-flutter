@@ -236,3 +236,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Dat Vu, in linagora/tmail-flutter#5317.
 - Why: Add was enabled for any text, so a tap only led to an error. Gating it on the same check the Add handler runs keeps the button and the handler in agreement.
 - Scope: `add_delegates_form.dart`, `add_delegates_notifier.dart`, `add_delegates_dialog.dart`, ADR-0115.
+
+## 2026-12-16, [UI] A delegate row in Settings puts "Send as me" on the name line from 480 px wide
+
+- Decision: in Settings › Delegation, a delegate row at least 480 px wide (the width grows by how much the system enlarges body text, read at 14 px since Android 14+ scales large sizes less) shows the name, then "Send as me" with its switch, then remove, on one line. A narrower row puts the switch below the name and keeps remove on the name line.
+- Decided by: Dat Vu, in linagora/tmail-flutter#5326.
+- Why: the one-line row matches the reference web client, but on a phone it would leave too little room for the name and address.
+- Scope: `my_delegates_section.dart`, `switch_label_button_widget.dart`, `delegate_send_as_switch.dart`.
