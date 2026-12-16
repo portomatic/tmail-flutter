@@ -93,6 +93,10 @@ for run in $(seq 1 "$runs"); do
     # the rules go first because the Drive reset runs through the gate.
     curl -q -s -f -X POST --noproxy '*' http://127.0.0.1:8099/__gate/reset > /dev/null || { printf 'The fault gate is down; run stack-up first.\n' >&2; exit 1; }
     stage bash "$here/drive-reset.sh"
+    # Tests delete Drive files through the gate; the token goes by stdin, never by argv or the log.
+    (source "$here/drive-reset.sh" && drive_session &&
+      printf '%s' "$drive_token" | curl -q -s -f -X POST --noproxy '*' --data-binary @- \
+        http://127.0.0.1:8099/__gate/drive/token > /dev/null) || { printf 'Unable to give the gate a Drive token.\n' >&2; exit 1; }
     stage bash "$here/chrome-reset.sh"
     adb -s emulator-5554 logcat -G 16M
     adb -s emulator-5554 logcat -c

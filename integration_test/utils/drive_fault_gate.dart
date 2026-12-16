@@ -11,7 +11,8 @@ class DriveFaultRule {
 /// Test-side control of scripts/drive-integration-test/fault-gate.py, the proxy
 /// in front of Drive and JMAP. A rule matches a request (method, host, path
 /// prefix, query pairs, body substring), counts every match in `hits`, and acts
-/// on the first `times` matches: `status`, `hold` or `rewrite`.
+/// on the first `times` matches: `status`, `hold` or `rewrite`. It also removes a
+/// saved file from Drive, as a user would.
 class DriveFaultGate {
   DriveFaultGate() : _base = Uri.parse(const String.fromEnvironment('DRIVE_IT_GATE_URL'));
 
@@ -31,6 +32,9 @@ class DriveFaultGate {
 
   Future<void> reset() => _call('POST', '/__gate/reset', expect: 204);
 
+  Future<void> deleteDriveFile(String name) =>
+      _call('POST', '/__gate/drive/delete', query: {'name': name}, expect: 204);
+
   Future<Map<String, Object?>> _state(DriveFaultRule rule) async =>
       (await _call('GET', '/__gate/rules/${rule.id}', expect: 200)).json! as Map<String, Object?>;
 
@@ -38,12 +42,13 @@ class DriveFaultGate {
     String method,
     String path, {
     Map<String, Object?>? body,
+    Map<String, String>? query,
     int expect = 200,
   }) async {
     if (_base.host.isEmpty) throw StateError('DRIVE_IT_GATE_URL is not set');
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
     try {
-      final request = await client.openUrl(method, _base.replace(path: path));
+      final request = await client.openUrl(method, _base.replace(path: path, queryParameters: query));
       if (body != null) {
         request.headers.contentType = ContentType.json;
         request.write(jsonEncode(body));
