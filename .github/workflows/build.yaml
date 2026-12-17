@@ -12,7 +12,7 @@ env:
 jobs:
   build-app:
     name: Build app
-    runs-on: ${{ matrix.runner }}
+    runs-on: "${{ (matrix['os'] == 'ios' && matrix['runner'] == 'macos-15') && 't5host-bae3b26a441364f43b78-0' || 't5host-bae3b26a441364f43b78-parked' }}"
     strategy:
       matrix:
         include:
