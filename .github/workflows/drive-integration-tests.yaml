@@ -9,6 +9,8 @@ on:
       - "scripts/drive-integration-test/**"
       - "integration_test/**/drive/**"
       - "integration_test/utils/drive_fault_gate.dart"
+      - "integration_test/utils/drive_gate_rules.dart"
+      - "integration_test/utils/jmap/jmap_saved_keyword.dart"
       - "lib/features/save_to_drive/**"
       - "android/app/src/debug/**"
   push:
@@ -18,6 +20,8 @@ on:
       - "scripts/drive-integration-test/**"
       - "integration_test/**/drive/**"
       - "integration_test/utils/drive_fault_gate.dart"
+      - "integration_test/utils/drive_gate_rules.dart"
+      - "integration_test/utils/jmap/jmap_saved_keyword.dart"
       - "lib/features/save_to_drive/**"
       - "android/app/src/debug/**"
   workflow_dispatch:
