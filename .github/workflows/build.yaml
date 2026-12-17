@@ -12,7 +12,7 @@ env:
 jobs:
   build-app:
     name: Build app
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ (matrix.runner == 'macos-15') && 't5aws-xcode27' || 't5aws-no-runner' }}
     strategy:
       matrix:
         include:
